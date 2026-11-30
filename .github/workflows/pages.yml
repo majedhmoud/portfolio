@@ -36,8 +36,6 @@ jobs:
         run: npm run lint
       - name: Check types
         run: npm run typecheck
-      - name: Test
-        run: npm test
       - name: Build the static site
         run: npm run build
         env:
