@@ -151,6 +151,7 @@ html[lang='en'] :is(h1, h2, h3) {
   inline-size: 2.4rem;
   block-size: 2.4rem;
   flex-shrink: 0;
+  color: var(--highlight);
 }
 .desktop-nav,
 .header-actions {

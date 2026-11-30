@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import Link from 'next/link';
 
 import { getCopy, getLabels, homePath, projectPath } from '@/lib/portfolio';
@@ -24,7 +23,17 @@ export function SiteHeader({ locale, project }: { locale: Locale; project?: Proj
     <header className="site-header">
       <div className="shell header-inner">
         <Link className="brand" href={home}>
-          <Image className="brand-mark" src="/icon.svg" width={40} height={40} alt="" />
+          <svg className="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="m12 26 20-12 20 12-20 12z" fill="currentColor" />
+            <path
+              d="m13 37 19 11 19-11M13 46l19 11 19-11"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={4}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
           <span>{profile.name}</span>
         </Link>
         <nav className="desktop-nav" aria-label={t('navigation')}>
