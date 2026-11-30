@@ -13,7 +13,12 @@ describe('Project case studies', () => {
       const metadata = portfolioMetadata(locale, slug);
 
       expect(project.contribution.length).toBeGreaterThan(0);
-      expect(project.diagram).toHaveLength(projects[slug].diagram.length);
+      const diagram = projects[slug].diagram;
+      if (diagram) {
+        expect(project.diagram).toHaveLength(diagram.length);
+      } else {
+        expect(project.diagram.length).toBeGreaterThan(0);
+      }
       expect(metadata.alternates?.canonical).toBe(projectPath(locale, slug));
       expect(metadata.alternates?.languages).toMatchObject({
         en: projectPath('en', slug),

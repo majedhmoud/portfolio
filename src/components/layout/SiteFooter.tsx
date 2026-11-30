@@ -1,7 +1,9 @@
 import Link from 'next/link';
 
-import { getCopy, getLabels, homePath, profiles } from '@/lib/portfolio';
+import { getCopy, getLabels, homePath } from '@/lib/portfolio';
 import type { Locale } from '@/lib/portfolio';
+
+import { ContactLinks } from './ContactLinks';
 
 export function SiteFooter({ locale }: { locale: Locale }) {
   const t = getLabels(locale);
@@ -15,14 +17,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             <h2>{profile.contactHeading}</h2>
             <p>{profile.contactIntro}</p>
           </div>
-          <div className="flex flex-wrap gap-3">
-            <a className="button button-primary" href={profiles.linkedin}>
-              {t('linkedin')}
-            </a>
-            <a className="button button-secondary" href={profiles.github}>
-              {t('github')}
-            </a>
-          </div>
+          <ContactLinks locale={locale} />
         </div>
         <div className="footer-base">
           <p>{t('copyright', { year: new Date().getUTCFullYear(), name: profile.name })}</p>

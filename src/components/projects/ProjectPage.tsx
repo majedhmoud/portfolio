@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
-import { getCopy, getLabels, homePath, projectPath, projects } from '@/lib/portfolio';
+import { getCopy, getLabels, homePath, projectPath, projects, projectSlugs } from '@/lib/portfolio';
 import type { Locale, ProjectSlug } from '@/lib/portfolio';
 
 import { ProjectDiagram } from './ProjectDiagram';
@@ -10,9 +10,9 @@ import { ProjectDiagram } from './ProjectDiagram';
 export function ProjectPage({ locale, slug }: { locale: Locale; slug: ProjectSlug }) {
   const copy = getCopy(locale);
   const project = copy.projects[slug];
-  const { technologies, repository, documentation } = projects[slug];
+  const { technologies, repository, documentation, diagram } = projects[slug];
   const t = getLabels(locale);
-  const next = slug === 'nibrass-hub' ? 'akf-tender-supplier-management' : 'nibrass-hub';
+  const next = projectSlugs[(projectSlugs.indexOf(slug) + 1) % projectSlugs.length];
 
   return (
     <>
@@ -47,7 +47,7 @@ export function ProjectPage({ locale, slug }: { locale: Locale; slug: ProjectSlu
               </ul>
             </section>
             <section className="case-section">
-              <h2>{t('decisions')}</h2>
+              <h2>{t(diagram ? 'decisions' : 'teamDecisions')}</h2>
               {project.decisions.map((decision) => (
                 <div className="decision" key={decision.title}>
                   <h3>{decision.title}</h3>
@@ -69,7 +69,7 @@ export function ProjectPage({ locale, slug }: { locale: Locale; slug: ProjectSlu
           </div>
           <aside className="case-aside">
             <section>
-              <h2>{t('architecture')}</h2>
+              <h2>{t(diagram ? 'architecture' : 'workflow')}</h2>
               <ProjectDiagram slug={slug} labels={project.diagram} description={project.alt} />
             </section>
             <section className="case-stack">

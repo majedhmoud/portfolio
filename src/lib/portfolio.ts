@@ -29,6 +29,13 @@ export const projects = {
     technologies: ['Django REST Framework', 'PostgreSQL', 'Flutter', 'Docker Compose', 'n8n'],
     diagram: ['Flutter', 'Django', 'PostgreSQL', 'n8n'],
   },
+  'mini-project-01-team-2': {
+    repository: 'https://github.com/majedhmoud/mini-project-01-team-2',
+    documentation:
+      'https://github.com/majedhmoud/mini-project-01-team-2/blob/main/docs/team/requirements.md',
+    technologies: ['React', 'TypeScript', 'Node.js', 'Express'],
+    diagram: null,
+  },
 } as const;
 
 export type ProjectSlug = keyof typeof projects;

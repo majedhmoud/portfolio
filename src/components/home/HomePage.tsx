@@ -29,17 +29,14 @@ export function HomePage({ locale }: { locale: Locale }) {
               </a>
             </div>
           </div>
-          <div className="portrait-stage">
-            <div className="portrait-frame">
-              <Image
-                src="/images/majed-hmoud.webp"
-                alt={profile.portraitAlt}
-                width={800}
-                height={800}
-                priority
-              />
-            </div>
-          </div>
+          <Image
+            className="hero-portrait"
+            src="/images/majed-hmoud.webp"
+            alt={profile.portraitAlt}
+            width={800}
+            height={800}
+            priority
+          />
         </section>
 
         <section className="section shell" id="work">

@@ -12,6 +12,20 @@ export function ProjectDiagram({
 }) {
   const technologies = projects[slug].diagram;
 
+  if (!technologies) {
+    return (
+      <div className="diagram" role="img" aria-label={description}>
+        <div className="diagram-workflow" aria-hidden="true">
+          {labels.map((label) => (
+            <span className="diagram-node" key={label}>
+              {label}
+            </span>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className={`diagram diagram-${slug}`} role="img" aria-label={description}>
       <div className="diagram-grid" dir="ltr" aria-hidden="true">
