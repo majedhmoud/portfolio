@@ -38,7 +38,7 @@ export function SiteHeader({ locale, project }: { locale: Locale; project?: Proj
         </Link>
         <nav className="desktop-nav" aria-label={t('navigation')}>
           {links.map(({ href, label }) => (
-            <Link href={href} key={href}>
+            <Link href={href} key={href} target="_blank">
               {label}
             </Link>
           ))}

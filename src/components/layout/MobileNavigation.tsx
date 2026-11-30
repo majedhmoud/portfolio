@@ -37,7 +37,7 @@ export function MobileNavigation({
       </summary>
       <nav aria-label={navigationLabel}>
         {links.map(({ href, label }) => (
-          <a href={href} key={href} onClick={close}>
+          <a href={href} key={href} onClick={close} target="_blank">
             {label}
           </a>
         ))}
