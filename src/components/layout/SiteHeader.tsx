@@ -21,7 +21,7 @@ export function SiteHeader({ locale, project }: { locale: Locale; project?: Proj
 
   return (
     <header className="site-header">
-      <div className="shell header-inner">
+      <div className="header-inner">
         <Link className="brand" href={home}>
           {profile.name}
         </Link>
