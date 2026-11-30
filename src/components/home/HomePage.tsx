@@ -24,19 +24,21 @@ export function HomePage({ locale }: { locale: Locale }) {
               <a className="button button-primary" href="#work">
                 {t('viewProjects')}
               </a>
-              <a className="plain-link" href={profiles.github}>
+              <a className="button button-secondary" href={profiles.github}>
                 {t('github')}
               </a>
             </div>
           </div>
-          <div className="portrait-frame">
-            <Image
-              src="/images/majed-hmoud.webp"
-              alt={profile.portraitAlt}
-              width={800}
-              height={800}
-              priority
-            />
+          <div className="portrait-stage">
+            <div className="portrait-frame">
+              <Image
+                src="/images/majed-hmoud.webp"
+                alt={profile.portraitAlt}
+                width={800}
+                height={800}
+                priority
+              />
+            </div>
           </div>
         </section>
 
@@ -44,7 +46,7 @@ export function HomePage({ locale }: { locale: Locale }) {
           <div className="section-heading">
             <h2>{sections.projectsTitle}</h2>
           </div>
-          <div className="project-list">
+          <div className="project-grid">
             {projectSlugs.map((slug) => (
               <ProjectCard locale={locale} slug={slug} key={slug} />
             ))}

@@ -16,7 +16,13 @@
   --ink: #191510;
   --highlight: #edc365;
   --highlight-hover: #ffe2a2;
+  --tint: #262014;
   --shadow: #0007;
+  --portrait-edge: #bd8a5866;
+  --portrait-glow:
+    radial-gradient(ellipse at 72% 28%, #f1a958db, transparent 59%),
+    radial-gradient(ellipse at 85% 80%, #c04c77cb, transparent 69%),
+    linear-gradient(132deg, #35231d, #6b3334 54%, #271b23);
   --diagram-ground: #17140f;
   --diagram-glow: #76532c4a;
   --diagram-grid-line: #b39d6c14;
@@ -41,7 +47,13 @@
   --muted: #54555d;
   --highlight: #795407;
   --highlight-hover: #573800;
+  --tint: #f8edce;
   --shadow: #33241b2e;
+  --portrait-edge: #7550386b;
+  --portrait-glow:
+    radial-gradient(ellipse at 75% 19%, #ffd563, transparent 62%),
+    radial-gradient(ellipse at 85% 83%, #df6690c2, transparent 70%),
+    linear-gradient(132deg, #f2cfaa, #e78f68 59%, #dda5ae);
   --diagram-ground: #f1ebe0;
   --diagram-glow: #e9c97455;
   --diagram-grid-line: #6f5b4020;
@@ -349,12 +361,23 @@ html[lang='en'] .hero-title {
   padding-inline: 0.55rem;
   font-size: 0.93rem;
 }
-.portrait-frame {
+.portrait-stage {
+  position: relative;
+  isolation: isolate;
   overflow: hidden;
-  aspect-ratio: 1.25;
-  border: 1px solid var(--line);
+  padding: clamp(0.8rem, 2.5vw, 2.25rem);
+  border: 1px solid var(--portrait-edge);
+  border-radius: 0.9rem;
+  background: var(--portrait-glow);
+}
+.portrait-frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1.15;
+  border: 1px solid #fff5;
   border-radius: 0.55rem;
   background: var(--panel);
+  box-shadow: 0 1.1rem 2.5rem #24111373;
 }
 .portrait-frame img {
   inline-size: 100%;
@@ -382,34 +405,57 @@ html[lang='en'] .hero-title {
   margin-block-start: 0.75rem;
   color: var(--muted);
 }
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  background: var(--line);
+}
+.project-card {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  background: var(--panel);
+}
+.project-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: clamp(1.1rem, 2.8vw, 1.8rem);
+}
 .project-context {
   color: var(--highlight);
   font-size: 0.875rem;
   font-weight: 550;
 }
-.project-list,
+html[lang='en'] .project-context {
+  font-family: var(--font-code);
+  font-size: 0.78rem;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+.project-card h3 {
+  margin-block-start: 0.5rem;
+  font-size: clamp(1.3rem, 2.2vw, 1.9rem);
+}
+.project-card h3 a:hover {
+  color: var(--highlight);
+}
+.project-summary {
+  margin-block: 0.7rem 0.35rem;
+  color: var(--muted);
+}
 .notes-list {
   border-block-start: 1px solid var(--line);
 }
-.project-row,
 .notes-list article {
   padding-block: clamp(1.25rem, 3.2vw, 2.15rem);
   border-block-end: 1px solid var(--line);
 }
-.project-row {
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.5fr);
-  gap: clamp(0.85rem, 6vw, 5.5rem);
-}
-.project-row h3 {
-  margin-block-start: 0.45rem;
-  font-size: clamp(1.45rem, 2.7vw, 2.3rem);
-}
-.project-summary {
-  font-size: 1.1rem;
-}
 .project-contribution {
-  margin-block-start: 0.35rem;
   color: var(--muted);
 }
 .project-links {
@@ -451,6 +497,30 @@ html[lang='en'] .hero-title {
   background: var(--panel-raised);
   color: var(--muted);
   font: 0.79rem/1.55 var(--font-code);
+}
+.project-card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.85rem;
+  margin-block-start: auto;
+  padding-block-start: 1rem;
+}
+.project-card-footer .text-link {
+  flex: 1 0 auto;
+  justify-content: flex-start;
+  padding-inline: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.45rem;
+  background: var(--panel);
+  text-decoration: none;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+.project-card-footer .text-link:hover {
+  background: var(--tint);
+  border-color: var(--control-line);
 }
 .text-link {
   display: inline-flex;
@@ -744,13 +814,16 @@ html[lang='en'] .hero-title {
   .hero-actions {
     margin-block-start: 1.3rem;
   }
+  .portrait-stage {
+    margin-inline: 0.3rem;
+  }
   .portrait-frame {
     aspect-ratio: 1.33;
   }
   .section {
     scroll-margin-block-start: 4rem;
   }
-  .project-row,
+  .project-grid,
   .split-section,
   .case-layout {
     grid-template-columns: 1fr;
