@@ -15,6 +15,7 @@ import {
 import type { Locale, ProjectSlug } from '@/lib/portfolio';
 
 import { ProjectDiagram } from './ProjectDiagram';
+import { ProjectStructuredData } from './ProjectStructuredData';
 
 export function ProjectPage({ locale, slug }: { locale: Locale; slug: ProjectSlug }) {
   const copy = getCopy(locale);
@@ -26,6 +27,7 @@ export function ProjectPage({ locale, slug }: { locale: Locale; slug: ProjectSlu
 
   return (
     <>
+      <ProjectStructuredData locale={locale} slug={slug} />
       <SiteHeader locale={locale} project={slug} />
       <main className="shell case-page" id="main" tabIndex={-1}>
         <Link className="text-link case-back" href={`${homePath(locale)}#work`}>

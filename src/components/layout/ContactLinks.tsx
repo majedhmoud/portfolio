@@ -3,7 +3,7 @@ import type { Locale } from '@/lib/portfolio';
 
 export const contactLinks = {
   email: {
-    href: 'mailto:majedhmoud28@gmail.com',
+    href: `mailto:${profiles.email}`,
     icon: (
       <>
         <rect x="3" y="5" width="18" height="14" rx="2" />

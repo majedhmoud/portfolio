@@ -39,20 +39,23 @@
     "frontendMobile": "Frontend & mobile",
     "databases": "Databases",
     "tools": "Tools",
-    "languages": "Languages"
+    "languages": "Languages",
+    "caseStudyLabel": "Case study",
+    "builtWith": "Built with {stack}."
   },
   "profile": {
     "name": "Majed Hmoud",
     "title": "Full-Stack Developer",
     "portraitAlt": "Portrait of Majed Hmoud",
     "intro": "I build full-stack web and mobile apps. My recent projects include a procurement platform for sealed bids and committee reviews, which won first place at the Bytes4Future hackathon, and a campus app for transport and housing.",
-    "metaDescription": "Majed Hmoud, a full-stack developer in Damascus, Syria. Read case studies on building a procurement platform and a campus services app.",
+    "metaDescription": "Full-stack developer in Damascus, Syria, building Django, NestJS and Flutter apps. Open to remote or on-site roles. Read my case studies.",
     "about": [
       "I’m a developer based in Damascus. I got my degree in Information Technology Engineering at the University of Kalamoon, where I also competed in programming contests and coached students through algorithms and contest problems.",
       "I’m interested in software for NGOs and humanitarian teams. At Aga Khan Health Services, I volunteer on KoboToolbox forms for the CASI Baseline Tool, where I standardize question labels so staff can use the same assessment consistently."
     ],
     "contactHeading": "Get in touch",
-    "contactIntro": "I’m looking for full-stack roles, working remotely or on-site in Damascus, Syria."
+    "contactIntro": "I’m looking for full-stack roles, working remotely or on-site in Damascus, Syria.",
+    "seoTitle": "Majed Hmoud | Full-Stack Developer in Damascus, Syria"
   },
   "sections": {
     "projectsTitle": "Selected work",

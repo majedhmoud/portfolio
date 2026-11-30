@@ -8,6 +8,7 @@ export type Locale = (typeof locales)[number];
 
 export const siteUrl = 'https://majedhmoud.site';
 export const profiles = {
+  email: 'majedhmoud28@gmail.com',
   github: 'https://github.com/majedhmoud',
   linkedin: 'https://www.linkedin.com/in/majedhmoud/',
 };
