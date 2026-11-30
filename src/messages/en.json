@@ -1,0 +1,169 @@
+{
+  "interface": {
+    "skip": "Skip to content",
+    "navigation": "Main navigation",
+    "menu": "Menu",
+    "work": "Projects",
+    "about": "About",
+    "experience": "Experience",
+    "skills": "Skills",
+    "education": "Education & credentials",
+    "contact": "Connect",
+    "viewProjects": "View projects",
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "caseStudy": "Case study",
+    "repository": "View repository",
+    "back": "Back to projects",
+    "architecture": "Architecture overview",
+    "challenge": "The challenge",
+    "contribution": "My contribution",
+    "decisions": "Technical decisions",
+    "outcome": "What the team built",
+    "stack": "Technology stack",
+    "next": "Next project",
+    "certificateLink": "View credentials on LinkedIn",
+    "copyright": "© {year} {name}",
+    "status": "Available immediately",
+    "location": "Damascus, Syria"
+  },
+  "profile": {
+    "name": "Majed Hmoud",
+    "title": "Full-Stack Developer",
+    "portraitAlt": "Majed Hmoud speaking into a microphone",
+    "intro": "I build backend APIs and connect them to web and mobile apps, with hands-on experience in Django, Flutter, and the MERN stack.",
+    "metaDescription": "Majed Hmoud is a full-stack developer in Damascus, Syria. Explore his Django, Flutter, and NestJS projects, technical skills, and experience.",
+    "about": [
+      "I’m an Information Technology Engineering graduate from the University of Kalamoon. My work has ranged from building the backend for a university services platform to helping connect a procurement platform’s web and mobile apps to a shared API.",
+      "I like tracing a feature from the user’s screen back to the API and data model. I work in small steps, make interfaces clear, and document decisions that teammates will need later. I’m especially interested in SaaS and practical technology for NGOs and humanitarian organizations."
+    ],
+    "relocation": "Open to relocation",
+    "languages": "Arabic (native) · English (B2)",
+    "contactHeading": "Let’s talk about your project.",
+    "contactIntro": "I’m available immediately for full-stack roles. Reach me on LinkedIn or explore my work on GitHub."
+  },
+  "sections": {
+    "projectsTitle": "Selected projects",
+    "projectsIntro": "Two team projects that show how I connect APIs, data models, and client applications.",
+    "aboutTitle": "About me",
+    "experienceTitle": "Professional experience",
+    "skillsTitle": "Technical skills",
+    "educationTitle": "Education & certifications",
+    "degree": "Information Technology Engineering",
+    "university": "University of Kalamoon",
+    "degreeDates": "2020–2025",
+    "credentialTitle": "Selected certifications"
+  },
+  "experience": [
+    {
+      "role": "Full-Stack Development Intern",
+      "organization": "Aga Khan Foundation · Bytes4Future",
+      "dates": "Aug–Dec 2026",
+      "description": "Completed ten training projects while developing JavaScript and MERN-stack fundamentals. The program also covered life skills, business, and English."
+    },
+    {
+      "role": "Volunteer Data Specialist",
+      "organization": "Aga Khan Health Services",
+      "dates": "May 2026–present",
+      "description": "Build and maintain KoboToolbox forms for the CASI Baseline Tool. Standardize field labels and assessment structure so forms are easier to use consistently."
+    },
+    {
+      "role": "Competitive Programming Participant & Coach",
+      "organization": "Syrian Collegiate Programming Contest",
+      "dates": "May 2022–Mar 2025",
+      "description": "Competed in SCPC and coached university students in algorithms, data structures, problem solving, and contest preparation."
+    },
+    {
+      "role": "Flutter Developer Trainee",
+      "organization": "Focal X Agency",
+      "dates": "Jul 2023–Jan 2024",
+      "description": "Contributed authentication screens, course views, messaging screens, and reusable widgets to a collaborative Flutter application."
+    }
+  ],
+  "skillGroups": {
+    "frontend": {
+      "title": "Web & mobile",
+      "description": "Interfaces for browsers and mobile apps."
+    },
+    "backend": {
+      "title": "Backend & APIs",
+      "description": "REST APIs, authentication, and shared services."
+    },
+    "data": {
+      "title": "Data & developer tools",
+      "description": "Data modeling, local development, and automation."
+    },
+    "foundations": {
+      "title": "Programming foundations",
+      "description": "Languages and problem solving across projects."
+    }
+  },
+  "certifications": [
+    {
+      "name": "Junior Full Stack Developer",
+      "issuer": "Bytes4Future · Aga Khan Foundation",
+      "date": "2026 program"
+    },
+    { "name": "App Development | Flutter Lvl.1", "issuer": "Focal X Agency", "date": "Dec 2023" },
+    {
+      "name": "Honorable Mention · Syrian Collegiate Programming Contest",
+      "issuer": "ICPC",
+      "date": "Aug 2023"
+    },
+    {
+      "name": "Seventh Place · Syrian Private Universities Collegiate Programming Contest",
+      "issuer": "ICPC · Individual and team certificates",
+      "date": "Jun 2023"
+    }
+  ],
+  "projects": {
+    "nibrass-hub": {
+      "name": "Nibrass Hub",
+      "context": "University graduation project",
+      "summary": "A campus services platform for housing, transport bookings, maintenance requests, and finance tracking.",
+      "role": "Backend development & Flutter integration",
+      "alt": "A Flutter app connects to a Django REST API, which works with PostgreSQL and an n8n chatbot.",
+      "diagram": ["Mobile app", "REST API", "Database", "Chatbot"],
+      "challenge": "The project brought several campus services into one mobile app. Each workflow needed its own data model while sharing authentication and a consistent API.",
+      "contribution": [
+        "Developed Django REST APIs and PostgreSQL models for housing, campus services, transport bookings, maintenance requests, and finance tracking.",
+        "Implemented JWT authentication and completed the backend integration with the team’s Flutter app."
+      ],
+      "decisions": [
+        {
+          "title": "A repeatable local setup",
+          "description": "Used Docker Compose so teammates could run the backend and its dependencies in a consistent local environment."
+        },
+        {
+          "title": "A contextual chatbot",
+          "description": "Integrated an n8n workflow with an LLM provider alongside the campus services API."
+        }
+      ],
+      "outcome": "The graduation project brought those campus workflows into a shared backend connected to the team’s Flutter application."
+    },
+    "akf-tender-supplier-management": {
+      "name": "AKF Tender Supplier Management",
+      "context": "Bytes4Future internship hackathon",
+      "summary": "A procurement platform for publishing tenders, collecting sealed bids, and managing committee evaluations and awards.",
+      "role": "Backend development, client integration & documentation",
+      "alt": "A Next.js web portal and Expo supplier app share a NestJS API backed by PostgreSQL.",
+      "diagram": ["Web portal", "REST API", "Database", "Supplier app"],
+      "challenge": "Procurement staff and suppliers needed different ways to work with the same tenders and bids. The workflow also had to keep legal, technical, and financial evaluations separate.",
+      "contribution": [
+        "Developed NestJS REST APIs and PostgreSQL models with Prisma for tender publishing, sealed bids, committee evaluations, and awards.",
+        "Helped integrate the Next.js web portal and Expo supplier app with the shared NestJS API and PostgreSQL database."
+      ],
+      "decisions": [
+        {
+          "title": "A shared API for both clients",
+          "description": "The web portal and mobile app use a common backend, so the workflow rules and data model have one home."
+        },
+        {
+          "title": "Separate evaluation stages",
+          "description": "Documented the API contracts, database design, and legal, technical, and financial review stages so the team could implement against the same process."
+        }
+      ],
+      "outcome": "The hackathon project brought tender publishing, supplier submissions, and committee review together across the web portal and supplier app."
+    }
+  }
+}
