@@ -185,12 +185,6 @@ html[lang='en'] :is(h1, h2, h3) {
   background: var(--panel-raised);
   border-color: var(--control-line);
 }
-.desktop-nav .header-contact {
-  border: 1px solid var(--control-line);
-  color: var(--highlight);
-  font-weight: 600;
-  white-space: nowrap;
-}
 .theme-toggle {
   position: relative;
   display: grid;
