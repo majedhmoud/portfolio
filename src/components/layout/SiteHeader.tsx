@@ -4,6 +4,7 @@ import { getCopy, getLabels, homePath, projectPath } from '@/lib/portfolio';
 import type { Locale, ProjectSlug } from '@/lib/portfolio';
 
 import { MobileNavigation } from './MobileNavigation';
+import { ThemePicker } from './ThemePicker';
 
 export function SiteHeader({ locale, project }: { locale: Locale; project?: ProjectSlug }) {
   const t = getLabels(locale);
@@ -42,6 +43,10 @@ export function SiteHeader({ locale, project }: { locale: Locale; project?: Proj
           >
             {otherLocale === 'ar' ? 'العربية' : 'English'}
           </Link>
+          <ThemePicker
+            label={t('theme')}
+            options={{ light: t('themeLight'), dark: t('themeDark'), system: t('themeSystem') }}
+          />
           <MobileNavigation label={t('menu')} navigationLabel={t('navigation')} links={links} />
         </div>
       </div>

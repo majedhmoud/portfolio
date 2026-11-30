@@ -33,7 +33,7 @@ export function MobileNavigation({
     >
       <summary ref={summary}>
         <span className="menu-icon" aria-hidden="true" />
-        {label}
+        <span className="mobile-menu-label">{label}</span>
       </summary>
       <nav aria-label={navigationLabel}>
         {links.map(({ href, label }) => (

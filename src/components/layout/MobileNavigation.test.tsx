@@ -14,7 +14,7 @@ function renderMenu() {
       links={[{ href: '#work', label: 'Projects' }]}
     />,
   );
-  const summary = screen.getByText('Menu');
+  const summary = screen.getByText('Menu').closest('summary')!;
   const details = summary.closest('details')!;
   details.open = true;
   return { details, summary };
