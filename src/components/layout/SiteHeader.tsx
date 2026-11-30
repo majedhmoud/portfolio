@@ -12,7 +12,7 @@ export function SiteHeader({ locale, project }: { locale: Locale; project?: Proj
   const home = homePath(locale);
   const otherLocale = locale === 'en' ? 'ar' : 'en';
   const alternatePath = project ? projectPath(otherLocale, project) : homePath(otherLocale);
-  const links = (['work', 'about', 'experience', 'skills'] as const).map((section) => ({
+  const links = (['work', 'notes', 'about'] as const).map((section) => ({
     href: project ? `${home}#${section}` : `#${section}`,
     label: t(section),
   }));

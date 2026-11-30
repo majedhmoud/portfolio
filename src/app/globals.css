@@ -16,13 +16,7 @@
   --ink: #191510;
   --highlight: #edc365;
   --highlight-hover: #ffe2a2;
-  --tint: #262014;
   --shadow: #0007;
-  --portrait-edge: #bd8a5866;
-  --portrait-glow:
-    radial-gradient(ellipse at 72% 28%, #f1a958db, transparent 59%),
-    radial-gradient(ellipse at 85% 80%, #c04c77cb, transparent 69%),
-    linear-gradient(132deg, #35231d, #6b3334 54%, #271b23);
   --diagram-ground: #17140f;
   --diagram-glow: #76532c4a;
   --diagram-grid-line: #b39d6c14;
@@ -47,13 +41,7 @@
   --muted: #54555d;
   --highlight: #795407;
   --highlight-hover: #573800;
-  --tint: #f8edce;
   --shadow: #33241b2e;
-  --portrait-edge: #7550386b;
-  --portrait-glow:
-    radial-gradient(ellipse at 75% 19%, #ffd563, transparent 62%),
-    radial-gradient(ellipse at 85% 83%, #df6690c2, transparent 70%),
-    linear-gradient(132deg, #f2cfaa, #e78f68 59%, #dda5ae);
   --diagram-ground: #f1ebe0;
   --diagram-glow: #e9c97455;
   --diagram-grid-line: #6f5b4020;
@@ -292,27 +280,7 @@ html[lang='en'] :is(h1, h2, h3) {
 .hero-copy {
   padding-block: 0.5rem;
 }
-.availability {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  border: 1px solid var(--control-line);
-  border-radius: 0.38rem;
-  padding: 0.24rem 0.68rem;
-  background: var(--tint);
-  color: var(--highlight);
-  font-size: 0.875rem;
-  font-weight: 550;
-}
-.availability span {
-  display: inline-block;
-  block-size: 0.44rem;
-  inline-size: 0.44rem;
-  border-radius: 50%;
-  background: var(--highlight);
-}
 .hero h1 {
-  margin-block-start: 1.1rem;
   font-size: clamp(3.15rem, 6vw, 5.5rem);
   font-weight: 700;
   line-height: 1.04;
@@ -381,31 +349,12 @@ html[lang='en'] .hero-title {
   padding-inline: 0.55rem;
   font-size: 0.93rem;
 }
-.hero-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 0.62rem;
-  margin-block-start: 1.35rem;
-  color: var(--muted);
-  font-size: 0.875rem;
-}
-.portrait-stage {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  padding: clamp(0.8rem, 2.5vw, 2.25rem);
-  border: 1px solid var(--portrait-edge);
-  border-radius: 0.9rem;
-  background: var(--portrait-glow);
-}
 .portrait-frame {
-  position: relative;
   overflow: hidden;
-  aspect-ratio: 1.15;
-  border: 1px solid #fff5;
+  aspect-ratio: 1.25;
+  border: 1px solid var(--line);
   border-radius: 0.55rem;
   background: var(--panel);
-  box-shadow: 0 1.1rem 2.5rem #24111373;
 }
 .portrait-frame img {
   inline-size: 100%;
@@ -429,53 +378,63 @@ html[lang='en'] .hero-title {
 .footer-contact h2 {
   font-size: clamp(1.9rem, 3.8vw, 3.15rem);
 }
-.section-heading > p,
 .footer-contact p {
   margin-block-start: 0.75rem;
   color: var(--muted);
-}
-.project-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 0.8rem;
-  background: var(--line);
-}
-.project-card {
-  display: flex;
-  flex-direction: column;
-  min-inline-size: 0;
-  background: var(--panel);
-}
-.project-card-body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  padding: clamp(1.1rem, 2.8vw, 1.8rem);
 }
 .project-context {
   color: var(--highlight);
   font-size: 0.875rem;
   font-weight: 550;
 }
-html[lang='en'] :is(.project-context, .availability) {
-  font-family: var(--font-code);
-  font-size: 0.78rem;
-  letter-spacing: 0.055em;
-  text-transform: uppercase;
+.project-list,
+.notes-list {
+  border-block-start: 1px solid var(--line);
 }
-.project-card h3 {
-  margin-block-start: 0.5rem;
-  font-size: clamp(1.3rem, 2.2vw, 1.9rem);
+.project-row,
+.notes-list article {
+  padding-block: clamp(1.25rem, 3.2vw, 2.15rem);
+  border-block-end: 1px solid var(--line);
 }
-.project-card h3 a:hover {
-  color: var(--highlight);
+.project-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.5fr);
+  gap: clamp(0.85rem, 6vw, 5.5rem);
+}
+.project-row h3 {
+  margin-block-start: 0.45rem;
+  font-size: clamp(1.45rem, 2.7vw, 2.3rem);
 }
 .project-summary {
-  flex: 1;
-  margin-block: 0.7rem 0.95rem;
+  font-size: 1.1rem;
+}
+.project-contribution {
+  margin-block-start: 0.35rem;
+  color: var(--muted);
+}
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1rem;
+  margin-block-start: 0.65rem;
+}
+.project-links .plain-link {
+  padding-inline: 0;
+}
+.notes-list h3 {
+  margin-block: 0.35rem 0.5rem;
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+}
+.notes-list h3 a {
+  text-decoration: underline;
+  text-decoration-color: var(--control-line);
+  text-underline-offset: 0.2em;
+}
+.notes-list h3 a:hover {
+  color: var(--highlight);
+}
+.notes-list article > p:last-child {
   color: var(--muted);
 }
 .chip-list {
@@ -492,25 +451,6 @@ html[lang='en'] :is(.project-context, .availability) {
   background: var(--panel-raised);
   color: var(--muted);
   font: 0.79rem/1.55 var(--font-code);
-}
-.project-card-footer {
-  margin-block-start: 1rem;
-}
-.project-card-footer .text-link {
-  inline-size: 100%;
-  justify-content: flex-start;
-  padding-inline: 0.75rem;
-  border: 1px solid var(--line);
-  border-radius: 0.45rem;
-  background: var(--panel);
-  text-decoration: none;
-  transition:
-    background-color 150ms ease,
-    border-color 150ms ease;
-}
-.project-card-footer .text-link:hover {
-  background: var(--tint);
-  border-color: var(--control-line);
 }
 .text-link {
   display: inline-flex;
@@ -649,9 +589,6 @@ html[lang='en'] :is(.project-context, .availability) {
   gap: clamp(1rem, 6vw, 5.5rem);
 }
 .prose-copy,
-.timeline > li > p,
-.credentials p,
-.skills-grid p,
 .case-section p,
 .case-section li {
   color: var(--muted);
@@ -659,78 +596,6 @@ html[lang='en'] :is(.project-context, .availability) {
 .prose-copy p + p {
   margin-block-start: 1rem;
 }
-.timeline {
-  border-block-start: 1px solid var(--line);
-  list-style: none;
-}
-.timeline li {
-  padding-block: 1.2rem;
-  border-block-end: 1px solid var(--line);
-}
-.timeline-title {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 0.35rem 1rem;
-}
-.timeline-title h3,
-.skills-grid h3,
-.credentials h3,
-.degree h3 {
-  font-size: 1.19rem;
-}
-.timeline-title p,
-.credentials li > p {
-  color: var(--muted);
-  font-size: 0.9rem;
-  white-space: nowrap;
-}
-.timeline li .timeline-organization {
-  margin-block: 0.3rem;
-  color: var(--highlight);
-  font-size: 0.94rem;
-}
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  border: 1px solid var(--line);
-  border-radius: 0.8rem;
-  overflow: hidden;
-  gap: 1px;
-  background: var(--line);
-}
-.skills-grid article {
-  padding: clamp(1.1rem, 3vw, 1.6rem);
-  background: var(--panel);
-}
-.skills-grid p {
-  margin-block: 0.4rem 0.85rem;
-}
-.degree {
-  margin-block-start: 1.55rem;
-}
-.degree p {
-  color: var(--muted);
-}
-.credentials > ul {
-  margin-block: 0.75rem 0.7rem;
-  border-block-start: 1px solid var(--line);
-}
-.credentials li {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.6rem 1rem;
-  padding-block: 0.75rem;
-  border-block-end: 1px solid var(--line);
-}
-.credentials li strong {
-  font-weight: 600;
-}
-.credentials li p {
-  font-size: 0.9rem;
-}
-
 .site-footer {
   border-block-start: 1px solid var(--line);
   background: var(--section);
@@ -792,6 +657,9 @@ html[lang='en'] :is(.project-context, .availability) {
   padding-block: 2rem;
   margin-block-start: 2rem;
   border-block-start: 1px solid var(--line);
+}
+.case-section {
+  scroll-margin-block-start: 5.5rem;
 }
 .case-section + .case-section {
   margin-block-start: 1.7rem;
@@ -860,9 +728,6 @@ html[lang='en'] :is(.project-context, .availability) {
   .hero {
     gap: 1.5rem;
   }
-  .timeline-title {
-    flex-wrap: wrap;
-  }
 }
 @media (max-width: 660px) {
   .header-inner {
@@ -879,20 +744,13 @@ html[lang='en'] :is(.project-context, .availability) {
   .hero-actions {
     margin-block-start: 1.3rem;
   }
-  .hero-meta {
-    margin-block-start: 1.05rem;
-  }
-  .portrait-stage {
-    margin-inline: 0.3rem;
-  }
   .portrait-frame {
     aspect-ratio: 1.33;
   }
   .section {
     scroll-margin-block-start: 4rem;
   }
-  .project-grid,
-  .skills-grid,
+  .project-row,
   .split-section,
   .case-layout {
     grid-template-columns: 1fr;
@@ -944,9 +802,6 @@ html[lang='en'] :is(.project-context, .availability) {
   }
   .hero-actions .button {
     padding-inline: 0.8rem;
-  }
-  .credentials li {
-    flex-wrap: wrap;
   }
 }
 @media (prefers-reduced-motion: reduce) {

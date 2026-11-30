@@ -10,7 +10,7 @@ import { ProjectDiagram } from './ProjectDiagram';
 export function ProjectPage({ locale, slug }: { locale: Locale; slug: ProjectSlug }) {
   const copy = getCopy(locale);
   const project = copy.projects[slug];
-  const { technologies, repository } = projects[slug];
+  const { technologies, repository, documentation } = projects[slug];
   const t = getLabels(locale);
   const next = slug === 'nibrass-hub' ? 'akf-tender-supplier-management' : 'nibrass-hub';
 
@@ -54,6 +54,13 @@ export function ProjectPage({ locale, slug }: { locale: Locale; slug: ProjectSlu
                   <p>{decision.description}</p>
                 </div>
               ))}
+            </section>
+            <section className="case-section" id="build-note">
+              <h2>{project.note.title}</h2>
+              <p>{project.note.detail}</p>
+              <a className="text-link" href={documentation}>
+                {t('documentation')}
+              </a>
             </section>
             <section className="case-section">
               <h2>{t('outcome')}</h2>

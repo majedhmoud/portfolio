@@ -7,16 +7,13 @@
     "themeLight": "Light",
     "themeDark": "Dark",
     "themeSystem": "System",
-    "work": "Projects",
+    "work": "Work",
     "about": "About",
-    "experience": "Experience",
-    "skills": "Skills",
-    "education": "Education & credentials",
     "contact": "Connect",
-    "viewProjects": "View projects",
+    "viewProjects": "See my work",
     "github": "GitHub",
     "linkedin": "LinkedIn",
-    "caseStudy": "Case study",
+    "caseStudy": "Read the case study",
     "repository": "View repository",
     "back": "Back to projects",
     "architecture": "Architecture overview",
@@ -26,100 +23,30 @@
     "outcome": "What the team built",
     "stack": "Technology stack",
     "next": "Next project",
-    "certificateLink": "View credentials on LinkedIn",
     "copyright": "© {year} {name}",
-    "status": "Available immediately",
-    "location": "Damascus, Syria"
+    "notes": "Build notes",
+    "documentation": "Read the project documentation",
+    "moreOnLinkedIn": "More about my background on LinkedIn",
+    "linkedInPost": "See my LinkedIn post"
   },
   "profile": {
     "name": "Majed Hmoud",
     "title": "Full-Stack Developer",
     "portraitAlt": "Majed Hmoud speaking into a microphone",
-    "intro": "I build backend APIs and connect them to web and mobile apps, with hands-on experience in Django, Flutter, and the MERN stack.",
-    "metaDescription": "Majed Hmoud is a full-stack developer in Damascus, Syria. Explore his Django, Flutter, and NestJS projects, technical skills, and experience.",
+    "intro": "I build the backend behind web and mobile apps. My recent projects cover sealed bids and committee reviews for a procurement platform, and transport and housing for a campus app.",
+    "metaDescription": "Majed Hmoud, a full-stack developer in Damascus, Syria. Read case studies on building a procurement platform and a campus services app.",
     "about": [
-      "I’m an Information Technology Engineering graduate from the University of Kalamoon. My work has ranged from building the backend for a university services platform to helping connect a procurement platform’s web and mobile apps to a shared API.",
-      "I like tracing a feature from the user’s screen back to the API and data model. I work in small steps, make interfaces clear, and document decisions that teammates will need later. I’m especially interested in SaaS and practical technology for NGOs and humanitarian organizations."
+      "I’m a developer based in Damascus. I got my degree in Information Technology Engineering at the University of Kalamoon, where I also competed in programming contests and coached students through algorithms and contest problems.",
+      "I’m interested in software for NGOs and humanitarian teams. At Aga Khan Health Services, I volunteer on KoboToolbox forms for the CASI Baseline Tool, where I standardize question labels so staff can use the same assessment consistently."
     ],
-    "relocation": "Open to relocation",
-    "languages": "Arabic (native) · English (B2)",
-    "contactHeading": "Let’s talk about your project.",
-    "contactIntro": "I’m available immediately for full-stack roles. Reach me on LinkedIn or explore my work on GitHub."
+    "contactHeading": "Get in touch",
+    "contactIntro": "I’m available for full-stack roles and open to relocating."
   },
   "sections": {
-    "projectsTitle": "Selected projects",
-    "projectsIntro": "Two team projects that show how I connect APIs, data models, and client applications.",
-    "aboutTitle": "About me",
-    "experienceTitle": "Professional experience",
-    "skillsTitle": "Technical skills",
-    "educationTitle": "Education & certifications",
-    "degree": "Information Technology Engineering",
-    "university": "University of Kalamoon",
-    "degreeDates": "2020–2025",
-    "credentialTitle": "Selected certifications"
+    "projectsTitle": "Selected work",
+    "notesTitle": "Build notes",
+    "aboutTitle": "About me"
   },
-  "experience": [
-    {
-      "role": "Full-Stack Development Intern",
-      "organization": "Aga Khan Foundation · Bytes4Future",
-      "dates": "Aug–Dec 2026",
-      "description": "Completed ten training projects while developing JavaScript and MERN-stack fundamentals. The program also covered life skills, business, and English."
-    },
-    {
-      "role": "Volunteer Data Specialist",
-      "organization": "Aga Khan Health Services",
-      "dates": "May 2026–present",
-      "description": "Build and maintain KoboToolbox forms for the CASI Baseline Tool. Standardize field labels and assessment structure so forms are easier to use consistently."
-    },
-    {
-      "role": "Competitive Programming Participant & Coach",
-      "organization": "Syrian Collegiate Programming Contest",
-      "dates": "May 2022–Mar 2025",
-      "description": "Competed in SCPC and coached university students in algorithms, data structures, problem solving, and contest preparation."
-    },
-    {
-      "role": "Flutter Developer Trainee",
-      "organization": "Focal X Agency",
-      "dates": "Jul 2023–Jan 2024",
-      "description": "Contributed authentication screens, course views, messaging screens, and reusable widgets to a collaborative Flutter application."
-    }
-  ],
-  "skillGroups": {
-    "frontend": {
-      "title": "Web & mobile",
-      "description": "Interfaces for browsers and mobile apps."
-    },
-    "backend": {
-      "title": "Backend & APIs",
-      "description": "REST APIs, authentication, and shared services."
-    },
-    "data": {
-      "title": "Data & developer tools",
-      "description": "Data modeling, local development, and automation."
-    },
-    "foundations": {
-      "title": "Programming foundations",
-      "description": "Languages and problem solving across projects."
-    }
-  },
-  "certifications": [
-    {
-      "name": "Junior Full Stack Developer",
-      "issuer": "Bytes4Future · Aga Khan Foundation",
-      "date": "2026 program"
-    },
-    { "name": "App Development | Flutter Lvl.1", "issuer": "Focal X Agency", "date": "Dec 2023" },
-    {
-      "name": "Honorable Mention · Syrian Collegiate Programming Contest",
-      "issuer": "ICPC",
-      "date": "Aug 2023"
-    },
-    {
-      "name": "Seventh Place · Syrian Private Universities Collegiate Programming Contest",
-      "issuer": "ICPC · Individual and team certificates",
-      "date": "Jun 2023"
-    }
-  ],
   "projects": {
     "nibrass-hub": {
       "name": "Nibrass Hub",
@@ -143,12 +70,18 @@
           "description": "Integrated an n8n workflow with an LLM provider alongside the campus services API."
         }
       ],
-      "outcome": "The graduation project brought those campus workflows into a shared backend connected to the team’s Flutter application."
+      "outcome": "The graduation project brought those campus workflows into a shared backend connected to the team’s Flutter application.",
+      "overview": "I built the Django REST API, modeled the data in PostgreSQL, and connected the backend to the Flutter app my team built.",
+      "note": {
+        "title": "What happens to the charge when a ride is cancelled?",
+        "description": "Cancelling a one-off ride also voids the linked charge if it’s still open.",
+        "detail": "Transport bookings and charges had separate records. The rule for a one-off ride was to void its linked charge if it was still open. That kept the booking state and the student’s outstanding charges consistent."
+      }
     },
     "akf-tender-supplier-management": {
       "name": "AKF Tender Supplier Management",
       "context": "Bytes4Future internship hackathon",
-      "summary": "A procurement platform for publishing tenders, collecting sealed bids, and managing committee evaluations and awards.",
+      "summary": "A procurement platform for the Aga Khan Foundation. Staff publish tenders, suppliers submit sealed bids, and committees review their assigned parts of each bid.",
       "role": "Backend development, client integration & documentation",
       "alt": "A Next.js web portal and Expo supplier app share a NestJS API backed by PostgreSQL.",
       "diagram": ["Web portal", "REST API", "Database", "Supplier app"],
@@ -159,15 +92,21 @@
       ],
       "decisions": [
         {
-          "title": "A shared API for both clients",
-          "description": "The web portal and mobile app use a common backend, so the workflow rules and data model have one home."
+          "title": "Different jobs for web and mobile",
+          "description": "We scoped formal bid submission and staff workflows to the web portal. The Expo app was a companion for suppliers to browse and follow tenders."
         },
         {
-          "title": "Separate evaluation stages",
-          "description": "Documented the API contracts, database design, and legal, technical, and financial review stages so the team could implement against the same process."
+          "title": "One process for the team to build against",
+          "description": "I documented the API contracts, database design, and legal, technical, and financial review stages so the team could work from the same rules."
         }
       ],
-      "outcome": "The hackathon project brought tender publishing, supplier submissions, and committee review together across the web portal and supplier app."
+      "outcome": "The team built a procurement prototype for the Bytes4Future hackathon, covering tender publication, web-based bid submission, committee review, and awards. The mobile app gave suppliers a way to follow tenders.",
+      "overview": "I built parts of the NestJS API and data model, helped wire up the web and mobile clients, and documented the procurement workflow.",
+      "note": {
+        "title": "Starting an ERP with procurement",
+        "description": "We started with procurement, put access rules in the shared API, and limited each committee to the bid fields it needed.",
+        "detail": "We treated procurement as the first part of a broader ERP. We wanted room to add more workflows later, so we kept the data and access rules in one NestJS API for both clients. For sealed bids, we decided what each committee could see in the backend itself. A technical reviewer gets the technical fields, for example, and the API leaves out pricing."
+      }
     }
   }
 }

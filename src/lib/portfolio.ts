@@ -10,31 +10,29 @@ export const siteUrl = 'https://majedhmoud.site';
 export const profiles = {
   github: 'https://github.com/majedhmoud',
   linkedin: 'https://www.linkedin.com/in/majedhmoud/',
-  certifications: 'https://www.linkedin.com/in/majedhmoud/details/certifications/',
+  linkedInPost:
+    'https://www.linkedin.com/posts/majedhmoud_gew-startupsyria-bytes4future-ugcPost-7524842943707324418-2GtS/',
 };
 
 export const projects = {
-  'nibrass-hub': {
-    repository: 'https://github.com/majedhmoud/nibrass-hub-full',
-    technologies: ['Django REST Framework', 'PostgreSQL', 'Flutter', 'Docker Compose', 'n8n'],
-    diagram: ['Flutter', 'Django', 'PostgreSQL', 'n8n'],
-  },
   'akf-tender-supplier-management': {
     repository: 'https://github.com/majedhmoud/b4f-akf-tender-supplier-management',
+    documentation:
+      'https://github.com/majedhmoud/b4f-akf-tender-supplier-management/blob/main/docs/05_ARCHITECTURE/ADR/0004_TECHNOLOGY_STACK.md',
     technologies: ['NestJS', 'Prisma', 'PostgreSQL', 'Next.js', 'Expo'],
     diagram: ['Next.js', 'NestJS', 'PostgreSQL', 'Expo'],
+  },
+  'nibrass-hub': {
+    repository: 'https://github.com/majedhmoud/nibrass-hub-full',
+    documentation:
+      'https://github.com/majedhmoud/nibrass-hub-full/blob/main/docs/05-business-rules.md',
+    technologies: ['Django REST Framework', 'PostgreSQL', 'Flutter', 'Docker Compose', 'n8n'],
+    diagram: ['Flutter', 'Django', 'PostgreSQL', 'n8n'],
   },
 } as const;
 
 export type ProjectSlug = keyof typeof projects;
 export const projectSlugs = Object.keys(projects) as ProjectSlug[];
-
-export const skills = {
-  frontend: ['React', 'Next.js', 'Flutter', 'React Native', 'Expo'],
-  backend: ['Django', 'Django REST Framework', 'Node.js', 'Express', 'NestJS', 'JWT'],
-  data: ['PostgreSQL', 'MongoDB', 'MySQL', 'Prisma', 'Git', 'Docker Compose', 'n8n', 'KoboToolbox'],
-  foundations: ['Python', 'JavaScript', 'Dart', 'C++'],
-} as const;
 
 const messages = { en, ar } satisfies Record<Locale, typeof en>;
 

@@ -28,7 +28,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           <p>{t('copyright', { year: new Date().getUTCFullYear(), name: profile.name })}</p>
           <nav className="flex flex-wrap gap-x-5 gap-y-2" aria-label={t('contact')}>
             <Link href={`${homePath(locale)}#work`}>{t('work')}</Link>
-            <Link href={`${homePath(locale)}#education`}>{t('education')}</Link>
+            <Link href={`${homePath(locale)}#about`}>{t('about')}</Link>
           </nav>
         </div>
       </div>
