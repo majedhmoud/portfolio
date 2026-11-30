@@ -151,11 +151,7 @@ html[lang='en'] :is(h1, h2, h3) {
   inline-size: 2.4rem;
   block-size: 2.4rem;
   flex-shrink: 0;
-  color: var(--highlight);
-}
-:root[data-theme='light'] .brand-mark {
-  border-radius: 0.55rem;
-  background: #fff;
+  color: #edc365;
 }
 .desktop-nav,
 .header-actions {
