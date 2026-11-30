@@ -1,7 +1,7 @@
 import { cvPath, getLabels, profiles } from '@/lib/portfolio';
 import type { Locale } from '@/lib/portfolio';
 
-const contactLinks = {
+export const contactLinks = {
   email: {
     href: 'mailto:majedhmoud28@gmail.com',
     icon: (
@@ -72,14 +72,31 @@ const contactLinks = {
     ),
   },
 };
+export type ContactLinkName = keyof typeof contactLinks;
+
+export function ContactIcon({ name }: { name: ContactLinkName }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {contactLinks[name].icon}
+    </svg>
+  );
+}
 
 export function ContactLinks({ locale }: { locale: Locale }) {
   const t = getLabels(locale);
 
   return (
     <ul className="contact-links">
-      {(Object.keys(contactLinks) as (keyof typeof contactLinks)[]).map((label) => {
-        const { href, icon } = contactLinks[label];
+      {(Object.keys(contactLinks) as ContactLinkName[]).map((label) => {
+        const { href } = contactLinks[label];
         const external = href.startsWith('https://');
         return (
           <li key={label}>
@@ -90,17 +107,7 @@ export function ContactLinks({ locale }: { locale: Locale }) {
               rel={external ? 'noopener noreferrer' : undefined}
               download={label === 'downloadCv' || undefined}
             >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.75"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                {icon}
-              </svg>
+              <ContactIcon name={label} />
               {t(label)}
             </a>
           </li>

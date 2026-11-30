@@ -12,7 +12,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
   return (
     <footer className="site-footer" id="contact">
       <div className="shell">
-        <div className="footer-contact">
+        <div className="footer-contact" data-reveal="">
           <div>
             <h2>{profile.contactHeading}</h2>
             <p>{profile.contactIntro}</p>

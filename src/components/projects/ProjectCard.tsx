@@ -19,7 +19,7 @@ export function ProjectCard({ locale, slug }: { locale: Locale; slug: ProjectSlu
   const demo = projectDemo(slug);
 
   return (
-    <article className="project-card">
+    <article className="project-card" data-reveal="">
       <ProjectDiagram slug={slug} labels={project.diagram} description={project.alt} />
       <div className="project-card-body">
         <p className="project-context">

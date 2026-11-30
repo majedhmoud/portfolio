@@ -23,18 +23,7 @@ export function SiteHeader({ locale, project }: { locale: Locale; project?: Proj
     <header className="site-header">
       <div className="shell header-inner">
         <Link className="brand" href={home}>
-          <svg className="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
-            <path d="m12 26 20-12 20 12-20 12z" fill="currentColor" />
-            <path
-              d="m13 37 19 11 19-11M13 46l19 11 19-11"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={4}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-          <span>{profile.name}</span>
+          {profile.name}
         </Link>
         <nav className="desktop-nav" aria-label={t('navigation')}>
           {links.map(({ href, label }) => (
@@ -44,14 +33,19 @@ export function SiteHeader({ locale, project }: { locale: Locale; project?: Proj
           ))}
         </nav>
         <div className="header-actions">
+          {/* Codes read the same in both languages, so the switch stays left to right. The
+              accessible name is the target language, written in that language. */}
           <Link
             className="language-link"
             href={alternatePath}
-            lang={otherLocale}
             hrefLang={otherLocale}
-            dir={otherLocale === 'ar' ? 'rtl' : 'ltr'}
+            lang={otherLocale}
+            aria-label={otherLocale === 'ar' ? 'العربية' : 'English'}
+            dir="ltr"
           >
-            {otherLocale === 'ar' ? 'العربية' : 'English'}
+            <span aria-current={locale === 'ar' ? 'true' : undefined}>AR</span>
+            <span aria-hidden="true">/</span>
+            <span aria-current={locale === 'en' ? 'true' : undefined}>EN</span>
           </Link>
           <ThemeToggle label={t('theme')} />
           <MobileNavigation label={t('menu')} navigationLabel={t('navigation')} links={links} />
