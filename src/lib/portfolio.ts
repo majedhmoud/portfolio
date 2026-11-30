@@ -32,7 +32,8 @@ export const projects = {
     diagram: ['Next.js', 'NestJS', 'PostgreSQL', 'Expo'],
     // First and last commit dates in the repository.
     dates: { start: '2026-11-22', end: '2026-11-24' },
-    demo: 'https://github.com/majedhmoud/b4f-akf-tender-supplier-management',
+    // Shown on the case study page once a hosted demo exists.
+    demo: null,
     award: 'firstPlace',
   },
   'nibrass-hub': {
@@ -42,7 +43,7 @@ export const projects = {
     technologies: ['Django REST Framework', 'PostgreSQL', 'Flutter', 'Docker Compose', 'n8n'],
     diagram: ['Flutter', 'Django', 'PostgreSQL', 'n8n'],
     dates: { start: '2026-08-18', end: '2026-08-23' },
-    demo: 'https://github.com/majedhmoud/nibrass-hub-full',
+    demo: null,
     award: null,
   },
   'mini-project-01-team-2': {
@@ -52,7 +53,7 @@ export const projects = {
     technologies: ['React', 'TypeScript', 'Node.js', 'Express'],
     diagram: null,
     dates: { start: '2026-10-01', end: '2026-10-06' },
-    demo: 'https://github.com/majedhmoud/mini-project-01-team-2',
+    demo: null,
     award: null,
   },
 } as const;

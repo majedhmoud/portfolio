@@ -1,4 +1,5 @@
 import { HeroAvatar } from '@/components/home/HeroAvatar';
+import { StructuredData } from '@/components/home/StructuredData';
 import { DownloadIcon } from '@/components/layout/DownloadIcon';
 import { ScrollReveal } from '@/components/layout/ScrollReveal';
 import { SiteFooter } from '@/components/layout/SiteFooter';
@@ -16,6 +17,7 @@ export function HomePage({ locale }: { locale: Locale }) {
 
   return (
     <>
+      <StructuredData locale={locale} />
       <SiteHeader locale={locale} />
       <main id="main" tabIndex={-1}>
         <section className="shell hero">

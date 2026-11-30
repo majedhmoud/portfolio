@@ -52,7 +52,7 @@
       "I’m interested in software for NGOs and humanitarian teams. At Aga Khan Health Services, I volunteer on KoboToolbox forms for the CASI Baseline Tool, where I standardize question labels so staff can use the same assessment consistently."
     ],
     "contactHeading": "Get in touch",
-    "contactIntro": "I’m available for full-stack roles and open to relocating."
+    "contactIntro": "I’m looking for full-stack roles, working remotely or on-site in Damascus, Syria."
   },
   "sections": {
     "projectsTitle": "Selected work",
@@ -86,7 +86,6 @@
       "overview": "I built the Django REST API, modeled the data in PostgreSQL, and connected the backend to the Flutter app my team built.",
       "note": {
         "title": "What happens to the charge when a ride is cancelled?",
-        "description": "Cancelling a one-off ride also voids the linked charge if it’s still open.",
         "detail": "Transport bookings and charges had separate records. The rule for a one-off ride was to void its linked charge if it was still open. That kept the booking state and the student’s outstanding charges consistent."
       }
     },
@@ -116,7 +115,6 @@
       "overview": "I built parts of the NestJS API and data model, helped wire up the web and mobile clients, and documented the procurement workflow.",
       "note": {
         "title": "Starting an ERP with procurement",
-        "description": "We started with procurement, put access rules in the shared API, and limited each committee to the bid fields it needed.",
         "detail": "We treated procurement as the first part of a broader ERP. We wanted room to add more workflows later, so we kept the data and access rules in one NestJS API for both clients. For sealed bids, we decided what each committee could see in the backend itself. A technical reviewer gets the technical fields, for example, and the API leaves out pricing."
       }
     },
@@ -147,7 +145,6 @@
       "overview": "I led the team, defined the requirements, organized tasks around the deadline, and contributed to backend and integration work.",
       "note": {
         "title": "Dividing the work before the deadline",
-        "description": "I turned the brief into tasks with clear owners and used pull requests to review and integrate the work.",
         "detail": "I treated integration as part of each task. We agreed how each screen would use the API before development, and each pull request recorded how the owner had checked the change. That gave me a way to review progress against the same criteria throughout the project."
       }
     }

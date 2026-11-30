@@ -3,7 +3,6 @@
 :root {
   color-scheme: dark;
   --background: #0b0b0b;
-  --header: #0b0b0bf5;
   --panel: #10100f;
   --panel-raised: #1d1c19;
   --section: #151513;
@@ -40,7 +39,6 @@
 :root[data-theme='light'] {
   color-scheme: light;
   --background: #f7f7f8;
-  --header: #fafafbf5;
   --panel: #fbfbfc;
   --panel-raised: #e9e9ec;
   --section: #f1f2f5;
