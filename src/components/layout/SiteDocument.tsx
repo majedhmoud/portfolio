@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { preconnect, preinit } from 'react-dom';
 import { GeistSans } from 'geist/font/sans';
 import { GeistMono } from 'geist/font/mono';
 import '@fontsource/ibm-plex-sans-arabic/400.css';
@@ -11,7 +12,15 @@ import { themeBootstrap } from '@/lib/theme';
 
 import '@/app/globals.css';
 
+const voiceStylesheet =
+  'https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300..800;1,300..800&display=swap';
+
 export function SiteDocument({ locale, children }: { locale: Locale; children: ReactNode }) {
+  if (locale === 'en') {
+    preconnect('https://fonts.gstatic.com', { crossOrigin: 'anonymous' });
+    preinit(voiceStylesheet, { as: 'style' });
+  }
+
   return (
     <html
       lang={locale}
