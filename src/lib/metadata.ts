@@ -12,7 +12,8 @@ export function portfolioMetadata(locale: Locale, slug?: ProjectSlug): Metadata 
     : `${profile.name} | ${profile.title}`;
   const description = slug ? projects[slug].summary : profile.metaDescription;
   const image = {
-    url: `/images/social-${locale}.jpg`,
+    // Bump the version whenever the image changes, so link previews fetch the new file.
+    url: `/images/social-${locale}.jpg?v=2`,
     width: 1200,
     height: 630,
     alt: `${profile.name} · ${profile.title}`,
