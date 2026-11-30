@@ -153,6 +153,10 @@ html[lang='en'] :is(h1, h2, h3) {
   flex-shrink: 0;
   color: var(--highlight);
 }
+:root[data-theme='light'] .brand-mark {
+  border-radius: 0.55rem;
+  background: #fff;
+}
 .desktop-nav,
 .header-actions {
   display: flex;
