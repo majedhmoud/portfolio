@@ -30,6 +30,8 @@ export function ProjectCard({ locale, slug }: { locale: Locale; slug: ProjectSlu
           <a
             className="plain-link"
             href={projects[slug].repository}
+            target="_blank"
+            rel="noopener noreferrer"
             aria-label={`${t('repository')} · ${project.name}`}
           >
             {t('github')}

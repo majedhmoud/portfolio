@@ -27,7 +27,12 @@ export function ProjectPage({ locale, slug }: { locale: Locale; slug: ProjectSlu
           <p className="case-intro">{project.summary}</p>
           <div className="case-details">
             <p>{project.role}</p>
-            <a className="button button-secondary" href={repository}>
+            <a
+              className="button button-secondary"
+              href={repository}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               {t('repository')}
             </a>
           </div>
@@ -58,7 +63,12 @@ export function ProjectPage({ locale, slug }: { locale: Locale; slug: ProjectSlu
             <section className="case-section" id="build-note">
               <h2>{project.note.title}</h2>
               <p>{project.note.detail}</p>
-              <a className="text-link" href={documentation}>
+              <a
+                className="text-link"
+                href={documentation}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 {t('documentation')}
               </a>
             </section>

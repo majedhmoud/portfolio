@@ -24,7 +24,12 @@ export function HomePage({ locale }: { locale: Locale }) {
               <a className="button button-primary" href="#work">
                 {t('viewProjects')}
               </a>
-              <a className="button button-secondary" href={profiles.github}>
+              <a
+                className="button button-secondary"
+                href={profiles.github}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 {t('github')}
               </a>
             </div>
@@ -81,10 +86,20 @@ export function HomePage({ locale }: { locale: Locale }) {
               <p key={paragraph}>{paragraph}</p>
             ))}
             <div className="project-links">
-              <a className="text-link" href={profiles.linkedInPost}>
+              <a
+                className="text-link"
+                href={profiles.linkedInPost}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 {t('linkedInPost')}
               </a>
-              <a className="text-link" href={profiles.linkedin}>
+              <a
+                className="text-link"
+                href={profiles.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 {t('moreOnLinkedIn')}
               </a>
             </div>

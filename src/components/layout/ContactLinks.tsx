@@ -76,6 +76,8 @@ export function ContactLinks({ locale }: { locale: Locale }) {
             <a
               className={label === 'email' ? 'contact-link contact-email' : 'contact-link'}
               href={href}
+              target={label === 'email' ? undefined : '_blank'}
+              rel={label === 'email' ? undefined : 'noopener noreferrer'}
             >
               <svg
                 viewBox="0 0 24 24"
