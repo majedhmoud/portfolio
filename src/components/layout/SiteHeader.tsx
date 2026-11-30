@@ -12,7 +12,7 @@ export function SiteHeader({ locale, project }: { locale: Locale; project?: Proj
   const home = homePath(locale);
   const otherLocale = locale === 'en' ? 'ar' : 'en';
   const alternatePath = project ? projectPath(otherLocale, project) : homePath(otherLocale);
-  const links = (['work', 'notes'] as const)
+  const links = (['skills', 'about', 'work'] as const)
     .map((section) => ({
       href: project ? `${home}#${section}` : `#${section}`,
       label: t(section),
@@ -38,7 +38,7 @@ export function SiteHeader({ locale, project }: { locale: Locale; project?: Proj
         </Link>
         <nav className="desktop-nav" aria-label={t('navigation')}>
           {links.map(({ href, label }) => (
-            <Link href={href} key={href} target="_blank">
+            <Link href={href} key={href}>
               {label}
             </Link>
           ))}

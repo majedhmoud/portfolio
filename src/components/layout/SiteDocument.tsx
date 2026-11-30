@@ -10,6 +10,8 @@ import { getLabels } from '@/lib/portfolio';
 import type { Locale } from '@/lib/portfolio';
 import { themeBootstrap } from '@/lib/theme';
 
+import { InlineScript } from './InlineScript';
+
 import '@/app/globals.css';
 
 const voiceStylesheet =
@@ -29,7 +31,7 @@ export function SiteDocument({ locale, children }: { locale: Locale; children: R
       className={`${GeistSans.variable} ${GeistMono.variable}`}
     >
       <body>
-        <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
+        <InlineScript html={themeBootstrap} />
         <a className="skip-link" href="#main">
           {getLabels(locale)('skip')}
         </a>

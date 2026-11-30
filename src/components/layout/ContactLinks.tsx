@@ -1,4 +1,4 @@
-import { getLabels, profiles } from '@/lib/portfolio';
+import { cvPath, getLabels, profiles } from '@/lib/portfolio';
 import type { Locale } from '@/lib/portfolio';
 
 const contactLinks = {
@@ -8,6 +8,15 @@ const contactLinks = {
       <>
         <rect x="3" y="5" width="18" height="14" rx="2" />
         <path d="m4 7 8 6 8-6" />
+      </>
+    ),
+  },
+  downloadCv: {
+    href: cvPath,
+    icon: (
+      <>
+        <path d="M12 3v12m-5-5 5 5 5-5" />
+        <path d="M4 15v4h16v-4" />
       </>
     ),
   },
@@ -71,13 +80,15 @@ export function ContactLinks({ locale }: { locale: Locale }) {
     <ul className="contact-links">
       {(Object.keys(contactLinks) as (keyof typeof contactLinks)[]).map((label) => {
         const { href, icon } = contactLinks[label];
+        const external = href.startsWith('https://');
         return (
           <li key={label}>
             <a
               className={label === 'email' ? 'contact-link contact-email' : 'contact-link'}
               href={href}
-              target={label === 'email' ? undefined : '_blank'}
-              rel={label === 'email' ? undefined : 'noopener noreferrer'}
+              target={external ? '_blank' : undefined}
+              rel={external ? 'noopener noreferrer' : undefined}
+              download={label === 'downloadCv' || undefined}
             >
               <svg
                 viewBox="0 0 24 24"

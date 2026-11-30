@@ -21,10 +21,8 @@
     "stack": "Technology stack",
     "next": "Next project",
     "copyright": "© {year} {name}",
-    "notes": "Build notes",
+    "buildNote": "Build note",
     "documentation": "Read the project documentation",
-    "moreOnLinkedIn": "More about my background on LinkedIn",
-    "linkedInPost": "See my LinkedIn post",
     "getInTouch": "Get in touch",
     "email": "Email",
     "instagram": "Instagram",
@@ -32,13 +30,22 @@
     "telegram": "Telegram",
     "whatsapp": "WhatsApp",
     "workflow": "Team workflow",
-    "teamDecisions": "How I organized the work"
+    "teamDecisions": "How I organized the work",
+    "downloadCv": "Résumé",
+    "demo": "Live demo",
+    "firstPlace": "First place",
+    "skills": "Skills",
+    "backend": "Backend",
+    "frontendMobile": "Frontend & mobile",
+    "databases": "Databases",
+    "tools": "Tools",
+    "languages": "Languages"
   },
   "profile": {
     "name": "Majed Hmoud",
     "title": "Full-Stack Developer",
     "portraitAlt": "Majed Hmoud speaking into a microphone",
-    "intro": "I build full-stack web and mobile apps. My recent projects include a procurement platform for sealed bids and committee reviews, and a campus app for transport and housing.",
+    "intro": "I build full-stack web and mobile apps. My recent projects include a procurement platform for sealed bids and committee reviews, which won first place at the Bytes4Future hackathon, and a campus app for transport and housing.",
     "metaDescription": "Majed Hmoud, a full-stack developer in Damascus, Syria. Read case studies on building a procurement platform and a campus services app.",
     "about": [
       "I’m a developer based in Damascus. I got my degree in Information Technology Engineering at the University of Kalamoon, where I also competed in programming contests and coached students through algorithms and contest problems.",
@@ -49,8 +56,8 @@
   },
   "sections": {
     "projectsTitle": "Selected work",
-    "notesTitle": "Build notes",
-    "aboutTitle": "About me"
+    "aboutTitle": "About me",
+    "skillsTitle": "Skills & stack"
   },
   "projects": {
     "nibrass-hub": {
@@ -105,7 +112,7 @@
           "description": "I documented the API contracts, database design, and legal, technical, and financial review stages so the team could work from the same rules."
         }
       ],
-      "outcome": "The team built a procurement prototype for the Bytes4Future hackathon, covering tender publication, web-based bid submission, committee review, and awards. The mobile app gave suppliers a way to follow tenders.",
+      "outcome": "The team won first place at the Bytes4Future hackathon with a procurement prototype covering tender publication, web-based bid submission, committee review, and awards. The mobile app gave suppliers a way to follow tenders.",
       "overview": "I built parts of the NestJS API and data model, helped wire up the web and mobile clients, and documented the procurement workflow.",
       "note": {
         "title": "Starting an ERP with procurement",
@@ -114,9 +121,9 @@
       }
     },
     "mini-project-01-team-2": {
-      "name": "Browser Mystery Game",
+      "name": "Leading a Six-Person Game Team",
       "context": "Bytes4Future internship training project",
-      "summary": "A browser game where players solve three mysteries by working through clues, requesting hints, and uncovering the final reveal.",
+      "summary": "I led a six-person team from brief to delivery: a browser mystery game with three puzzles, built on clear task ownership and reviewed pull requests.",
       "role": "Team lead and backend contributor",
       "alt": "Team workflow from requirements to task ownership, then review and integration.",
       "diagram": ["Requirements", "Task ownership", "Review and integration"],

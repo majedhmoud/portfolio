@@ -2,7 +2,16 @@ import Link from 'next/link';
 
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
-import { getCopy, getLabels, homePath, projectPath, projects, projectSlugs } from '@/lib/portfolio';
+import {
+  getCopy,
+  getLabels,
+  homePath,
+  projectDates,
+  projectDemo,
+  projectPath,
+  projects,
+  projectSlugs,
+} from '@/lib/portfolio';
 import type { Locale, ProjectSlug } from '@/lib/portfolio';
 
 import { ProjectDiagram } from './ProjectDiagram';
@@ -10,7 +19,8 @@ import { ProjectDiagram } from './ProjectDiagram';
 export function ProjectPage({ locale, slug }: { locale: Locale; slug: ProjectSlug }) {
   const copy = getCopy(locale);
   const project = copy.projects[slug];
-  const { technologies, repository, documentation, diagram } = projects[slug];
+  const { technologies, repository, documentation, diagram, award } = projects[slug];
+  const demo = projectDemo(slug);
   const t = getLabels(locale);
   const next = projectSlugs[(projectSlugs.indexOf(slug) + 1) % projectSlugs.length];
 
@@ -22,11 +32,24 @@ export function ProjectPage({ locale, slug }: { locale: Locale; slug: ProjectSlu
           {t('back')}
         </Link>
         <header className="case-heading">
-          <p className="project-context">{project.context}</p>
+          <p className="project-context">
+            {project.context} · {projectDates(locale, slug)}
+          </p>
+          {award && <p className="award-badge">{t(award)}</p>}
           <h1>{project.name}</h1>
           <p className="case-intro">{project.summary}</p>
           <div className="case-details">
             <p>{project.role}</p>
+            {demo && (
+              <a
+                className="button button-primary"
+                href={demo}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t('demo')}
+              </a>
+            )}
             <a
               className="button button-secondary"
               href={repository}
@@ -61,6 +84,7 @@ export function ProjectPage({ locale, slug }: { locale: Locale; slug: ProjectSlu
               ))}
             </section>
             <section className="case-section" id="build-note">
+              <p className="project-context">{t('buildNote')}</p>
               <h2>{project.note.title}</h2>
               <p>{project.note.detail}</p>
               <a

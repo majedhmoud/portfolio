@@ -1,15 +1,16 @@
 import Image from 'next/image';
-import Link from 'next/link';
 
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { ProjectCard } from '@/components/projects/ProjectCard';
-import { getCopy, getLabels, profiles, projectPath, projectSlugs } from '@/lib/portfolio';
+import { cvPath, getCopy, getLabels, projectSlugs, skillGroups, skills } from '@/lib/portfolio';
 import type { Locale } from '@/lib/portfolio';
+
+import { DownloadIcon } from '@/components/layout/DownloadIcon';
 
 export function HomePage({ locale }: { locale: Locale }) {
   const t = getLabels(locale);
-  const { profile, sections, projects } = getCopy(locale);
+  const { profile, sections } = getCopy(locale);
 
   return (
     <>
@@ -24,55 +25,40 @@ export function HomePage({ locale }: { locale: Locale }) {
               <a className="button button-primary" href="#work">
                 {t('viewProjects')}
               </a>
-              <a
-                className="button button-secondary"
-                href={profiles.github}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {t('github')}
+              <a className="button button-secondary" href={cvPath} download>
+                <DownloadIcon />
+                {t('downloadCv')}
               </a>
             </div>
           </div>
           <Image
             className="hero-portrait"
-            src="/images/majed-hmoud.webp"
+            src="/images/majed-hmoud-portrait.webp"
             alt={profile.portraitAlt}
-            width={800}
-            height={800}
+            width={600}
+            height={480}
             priority
           />
         </section>
 
-        <section className="section shell" id="work">
-          <div className="section-heading">
-            <h2>{sections.projectsTitle}</h2>
-          </div>
-          <div className="project-grid">
-            {projectSlugs.map((slug) => (
-              <ProjectCard locale={locale} slug={slug} key={slug} />
-            ))}
-          </div>
-        </section>
-
-        <section className="section section-band" id="notes">
+        <section className="section section-band" id="skills">
           <div className="shell split-section">
             <div className="section-heading">
-              <h2>{sections.notesTitle}</h2>
+              <h2>{sections.skillsTitle}</h2>
             </div>
-            <div className="notes-list">
-              {projectSlugs.map((slug) => {
-                const { name, note } = projects[slug];
-                return (
-                  <article key={slug}>
-                    <p className="project-context">{name}</p>
-                    <h3>
-                      <Link href={`${projectPath(locale, slug)}#build-note`}>{note.title}</Link>
-                    </h3>
-                    <p>{note.description}</p>
-                  </article>
-                );
-              })}
+            <div className="skills-grid">
+              {skillGroups.map((group) => (
+                <div className="skill-group" key={group}>
+                  <h3>{t(group)}</h3>
+                  <ul className="chip-list">
+                    {skills[group].map((skill) => (
+                      <li key={skill} dir="ltr">
+                        {skill}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
           </div>
         </section>
@@ -85,24 +71,17 @@ export function HomePage({ locale }: { locale: Locale }) {
             {profile.about.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
-            <div className="project-links">
-              <a
-                className="text-link"
-                href={profiles.linkedInPost}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {t('linkedInPost')}
-              </a>
-              <a
-                className="text-link"
-                href={profiles.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {t('moreOnLinkedIn')}
-              </a>
-            </div>
+          </div>
+        </section>
+
+        <section className="section shell" id="work">
+          <div className="section-heading">
+            <h2>{sections.projectsTitle}</h2>
+          </div>
+          <div className="project-grid">
+            {projectSlugs.map((slug) => (
+              <ProjectCard locale={locale} slug={slug} key={slug} />
+            ))}
           </div>
         </section>
       </main>

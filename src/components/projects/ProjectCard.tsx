@@ -1,6 +1,13 @@
 import Link from 'next/link';
 
-import { getCopy, getLabels, projectPath, projects } from '@/lib/portfolio';
+import {
+  getCopy,
+  getLabels,
+  projectDates,
+  projectDemo,
+  projectPath,
+  projects,
+} from '@/lib/portfolio';
 import type { Locale, ProjectSlug } from '@/lib/portfolio';
 
 import { ProjectDiagram } from './ProjectDiagram';
@@ -8,12 +15,17 @@ import { ProjectDiagram } from './ProjectDiagram';
 export function ProjectCard({ locale, slug }: { locale: Locale; slug: ProjectSlug }) {
   const project = getCopy(locale).projects[slug];
   const t = getLabels(locale);
+  const { award } = projects[slug];
+  const demo = projectDemo(slug);
 
   return (
     <article className="project-card">
       <ProjectDiagram slug={slug} labels={project.diagram} description={project.alt} />
       <div className="project-card-body">
-        <p className="project-context">{project.context}</p>
+        <p className="project-context">
+          {project.context} · {projectDates(locale, slug)}
+        </p>
+        {award && <p className="award-badge">{t(award)}</p>}
         <h3>
           <Link href={projectPath(locale, slug)}>{project.name}</Link>
         </h3>
@@ -27,6 +39,11 @@ export function ProjectCard({ locale, slug }: { locale: Locale; slug: ProjectSlu
           >
             {t('caseStudy')}
           </Link>
+          {demo && (
+            <a className="plain-link" href={demo} target="_blank" rel="noopener noreferrer">
+              {t('demo')}
+            </a>
+          )}
           <a
             className="plain-link"
             href={projects[slug].repository}
