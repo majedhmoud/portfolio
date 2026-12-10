@@ -33,8 +33,7 @@ export const projects = {
     diagram: ['Next.js', 'NestJS', 'PostgreSQL', 'Expo'],
     // First and last commit dates in the repository.
     dates: { start: '2026-11-22', end: '2026-11-24' },
-    // Shown on the case study page once a hosted demo exists.
-    demo: null,
+    demo: 'https://youtu.be/AI0QtNMoD1o',
     award: 'firstPlace',
   },
   'nibrass-hub': {
@@ -44,7 +43,7 @@ export const projects = {
     technologies: ['Django REST Framework', 'PostgreSQL', 'Flutter', 'Docker Compose', 'n8n'],
     diagram: ['Flutter', 'Django', 'PostgreSQL', 'n8n'],
     dates: { start: '2026-08-18', end: '2026-08-23' },
-    demo: null,
+    demo: 'https://youtu.be/VunOnG7ga9k',
     award: null,
   },
   'mini-project-01-team-2': {
