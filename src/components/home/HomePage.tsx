@@ -1,16 +1,20 @@
+import Link from 'next/link';
+
 import { HeroAvatar } from '@/components/home/HeroAvatar';
+import { SkillShelf } from '@/components/home/SkillShelf';
 import { StructuredData } from '@/components/home/StructuredData';
 import { DownloadIcon } from '@/components/layout/DownloadIcon';
 import { ScrollReveal } from '@/components/layout/ScrollReveal';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { ProjectCard } from '@/components/projects/ProjectCard';
-import { cvPath, getCopy, getLabels, projectSlugs, skillGroups, skills } from '@/lib/portfolio';
+import { cvPath, getCopy, getLabels, projectPath, projectSlugs } from '@/lib/portfolio';
 import type { Locale } from '@/lib/portfolio';
 
 export function HomePage({ locale }: { locale: Locale }) {
   const t = getLabels(locale);
-  const { profile, sections } = getCopy(locale);
+  const { profile, sections, experience, projects, skillBooks } = getCopy(locale);
+  const internshipProject = 'akf-tender-supplier-management';
   // The family name gets the display accent, as in the reference's two-line headline.
   const [firstName, ...rest] = profile.name.split(' ');
   const lastName = rest.join(' ');
@@ -38,25 +42,63 @@ export function HomePage({ locale }: { locale: Locale }) {
           </div>
         </section>
 
+        <section className="section shell split-section" id="experience">
+          <div className="section-heading">
+            <h2>{t('experience')}</h2>
+          </div>
+          <ul className="experience-list">
+            {Object.entries(experience).map(([key, entry]) => (
+              <li key={key}>
+                <details open>
+                  <summary>
+                    <span className="experience-title">{entry.role}</span>
+                    <svg
+                      aria-hidden="true"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                    >
+                      <path d="M5 12h14" />
+                      <path className="experience-plus" d="M12 5v14" />
+                    </svg>
+                    <span className="experience-meta">
+                      {entry.organization} · {entry.dates}
+                    </span>
+                  </summary>
+                  <div className="experience-copy">
+                    <p className="experience-summary">{entry.summary}</p>
+                    {key === 'bytes4future' && (
+                      <Link className="text-link" href={projectPath(locale, internshipProject)}>
+                        {projects[internshipProject].name}
+                      </Link>
+                    )}
+                  </div>
+                </details>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="section shell" id="work">
+          <div className="section-heading" data-reveal="">
+            <h2>{sections.projectsTitle}</h2>
+          </div>
+          <div className="project-grid">
+            {projectSlugs.map((slug) => (
+              <ProjectCard locale={locale} slug={slug} key={slug} />
+            ))}
+          </div>
+        </section>
+
         <section className="section section-band" id="skills">
-          <div className="shell split-section">
+          <div className="shell">
             <div className="section-heading" data-reveal="">
-              <h2>{sections.skillsTitle}</h2>
+              <h2 id="skills-heading">{sections.skillsTitle}</h2>
             </div>
-            <div className="skills-grid">
-              {skillGroups.map((group) => (
-                <div className="skill-group" key={group} data-reveal="">
-                  <h3>{t(group)}</h3>
-                  <ul className="chip-list">
-                    {skills[group].map((skill) => (
-                      <li key={skill} dir="ltr">
-                        {skill}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
+            <SkillShelf books={skillBooks} />
           </div>
         </section>
 
@@ -67,17 +109,6 @@ export function HomePage({ locale }: { locale: Locale }) {
           <div className="prose-copy" data-reveal="">
             {profile.about.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
-        </section>
-
-        <section className="section shell" id="work">
-          <div className="section-heading" data-reveal="">
-            <h2>{sections.projectsTitle}</h2>
-          </div>
-          <div className="project-grid">
-            {projectSlugs.map((slug) => (
-              <ProjectCard locale={locale} slug={slug} key={slug} />
             ))}
           </div>
         </section>

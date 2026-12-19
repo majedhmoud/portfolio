@@ -13,19 +13,11 @@ export const profiles = {
   linkedin: 'https://www.linkedin.com/in/majedhmoud/',
 };
 export const cvPath = '/majed-hmoud-cv.pdf';
-
-export const skills = {
-  backend: ['Django', 'Django REST Framework', 'NestJS', 'Node.js', 'Express', 'REST APIs', 'JWT'],
-  frontendMobile: ['Flutter', 'React', 'React Native', 'Next.js', 'Expo'],
-  databases: ['PostgreSQL', 'MySQL', 'MongoDB', 'Prisma'],
-  tools: ['Git', 'GitHub', 'Docker Compose', 'n8n'],
-  languages: ['Python', 'JavaScript', 'TypeScript', 'Dart', 'C++'],
-} as const;
-export type SkillGroup = keyof typeof skills;
-export const skillGroups = Object.keys(skills) as SkillGroup[];
+export const homeSections = ['experience', 'work', 'skills', 'about'] as const;
 
 export const projects = {
   'akf-tender-supplier-management': {
+    cover: '/images/projects/akf-tender.webp',
     repository: 'https://github.com/majedhmoud/b4f-akf-tender-supplier-management',
     documentation:
       'https://github.com/majedhmoud/b4f-akf-tender-supplier-management/blob/main/docs/05_ARCHITECTURE/ADR/0004_TECHNOLOGY_STACK.md',
@@ -37,6 +29,7 @@ export const projects = {
     award: 'firstPlace',
   },
   'nibrass-hub': {
+    cover: '/images/projects/nibrass-hub.webp',
     repository: 'https://github.com/majedhmoud/nibrass-hub-full',
     documentation:
       'https://github.com/majedhmoud/nibrass-hub-full/blob/main/docs/05-business-rules.md',
@@ -47,6 +40,7 @@ export const projects = {
     award: null,
   },
   'mini-project-01-team-2': {
+    cover: '/images/projects/puzzle-lab.webp',
     repository: 'https://github.com/majedhmoud/mini-project-01-team-2',
     documentation:
       'https://github.com/majedhmoud/mini-project-01-team-2/blob/main/docs/team/requirements.md',

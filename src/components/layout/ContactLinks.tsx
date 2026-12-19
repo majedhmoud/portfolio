@@ -1,5 +1,8 @@
 import { cvPath, getLabels, profiles } from '@/lib/portfolio';
 import type { Locale } from '@/lib/portfolio';
+import type { CSSProperties } from 'react';
+
+import { ContactCarousel } from './ContactCarousel';
 
 export const contactLinks = {
   email: {
@@ -92,27 +95,37 @@ export function ContactIcon({ name }: { name: ContactLinkName }) {
 
 export function ContactLinks({ locale }: { locale: Locale }) {
   const t = getLabels(locale);
+  const cards = Object.keys(contactLinks) as ContactLinkName[];
 
   return (
-    <ul className="contact-links">
-      {(Object.keys(contactLinks) as ContactLinkName[]).map((label) => {
-        const { href } = contactLinks[label];
-        const external = href.startsWith('https://');
-        return (
-          <li key={label}>
-            <a
-              className={label === 'email' ? 'contact-link contact-email' : 'contact-link'}
-              href={href}
-              target={external ? '_blank' : undefined}
-              rel={external ? 'noopener noreferrer' : undefined}
-              download={label === 'downloadCv' || undefined}
+    <ContactCarousel cardCount={cards.length}>
+      <ul className="contact-links">
+        {cards.map((label, index) => {
+          const { href } = contactLinks[label];
+          const external = href.startsWith('https://');
+          return (
+            <li
+              key={label}
+              data-contact-position={index}
+              style={
+                { '--contact-card-angle': `${(index * 360) / cards.length}deg` } as CSSProperties
+              }
             >
-              <ContactIcon name={label} />
-              {t(label)}
-            </a>
-          </li>
-        );
-      })}
-    </ul>
+              <a
+                className="contact-link"
+                href={href}
+                target={external ? '_blank' : undefined}
+                rel={external ? 'noopener noreferrer' : undefined}
+                download={label === 'downloadCv' || undefined}
+                draggable={false}
+              >
+                <ContactIcon name={label} />
+                <span>{t(label)}</span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </ContactCarousel>
   );
 }

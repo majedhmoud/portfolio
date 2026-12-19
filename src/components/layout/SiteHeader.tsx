@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import { getCopy, getLabels, homePath, projectPath } from '@/lib/portfolio';
+import { getCopy, getLabels, homePath, homeSections, projectPath } from '@/lib/portfolio';
 import type { Locale, ProjectSlug } from '@/lib/portfolio';
 
 import { MobileNavigation } from './MobileNavigation';
@@ -12,7 +12,7 @@ export function SiteHeader({ locale, project }: { locale: Locale; project?: Proj
   const home = homePath(locale);
   const otherLocale = locale === 'en' ? 'ar' : 'en';
   const alternatePath = project ? projectPath(otherLocale, project) : homePath(otherLocale);
-  const links = (['skills', 'about', 'work'] as const)
+  const links = homeSections
     .map((section) => ({
       href: project ? `${home}#${section}` : `#${section}`,
       label: t(section),

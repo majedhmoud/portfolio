@@ -4,6 +4,7 @@
     "navigation": "Main navigation",
     "menu": "Menu",
     "theme": "Dark mode",
+    "experience": "Experience",
     "work": "Work",
     "about": "About",
     "contact": "Connect",
@@ -33,13 +34,10 @@
     "teamDecisions": "How I organized the work",
     "downloadCv": "Résumé",
     "demo": "Demo",
+    "demoOnYouTube": "Demo on YouTube",
+    "demoLoading": "Loading video…",
     "firstPlace": "First place",
     "skills": "Skills",
-    "backend": "Backend",
-    "frontendMobile": "Frontend & mobile",
-    "databases": "Databases",
-    "tools": "Tools",
-    "languages": "Languages",
     "caseStudyLabel": "Case study",
     "builtWith": "Built with {stack}."
   },
@@ -61,6 +59,142 @@
     "projectsTitle": "Selected work",
     "aboutTitle": "About me",
     "skillsTitle": "Skills & stack"
+  },
+  "skillBooks": {
+    "programming": {
+      "title": "Programming & CS",
+      "topics": [
+        "Python",
+        "JavaScript",
+        "TypeScript",
+        "Dart",
+        "C++",
+        "Algorithms",
+        "Data structures",
+        "Competitive programming (SCPC)",
+        "Competitive programming coaching"
+      ]
+    },
+    "backend": {
+      "title": "Backend & APIs",
+      "topics": [
+        "Django",
+        "Django REST Framework",
+        "NestJS",
+        "Node.js",
+        "Express",
+        "REST APIs",
+        "GraphQL",
+        "API design",
+        "API contracts",
+        "JWT",
+        "RBAC",
+        "System design",
+        "Workflow modeling"
+      ]
+    },
+    "frontend": {
+      "title": "Web & mobile",
+      "topics": [
+        "HTML",
+        "CSS",
+        "Tailwind CSS",
+        "React",
+        "Next.js",
+        "SSR / CSR",
+        "Responsive design",
+        "Flutter",
+        "React Native",
+        "Expo",
+        "Reusable UI components",
+        "API integration"
+      ]
+    },
+    "data": {
+      "title": "Data & automation",
+      "topics": [
+        "PostgreSQL",
+        "MySQL",
+        "MongoDB",
+        "Prisma",
+        "Data modeling",
+        "Database migrations",
+        "KoboToolbox",
+        "Assessment form design",
+        "Form standardization",
+        "n8n",
+        "Workflow automation",
+        "LLM integration"
+      ]
+    },
+    "quality": {
+      "title": "Testing & performance",
+      "topics": [
+        "Unit testing",
+        "Integration testing",
+        "Code review",
+        "Integration checks",
+        "Debugging",
+        "Troubleshooting",
+        "SQL query optimization",
+        "Frontend performance",
+        "Server performance"
+      ]
+    },
+    "tools": {
+      "title": "Tools & platforms",
+      "topics": [
+        "Git",
+        "GitHub",
+        "GitHub Pages",
+        "Docker Compose",
+        "Windows",
+        "Linux",
+        "macOS",
+        "Codex",
+        "Claude",
+        "AI-assisted development",
+        "Typing · 150 WPM"
+      ]
+    },
+    "professional": {
+      "title": "Leadership & languages",
+      "topics": [
+        "Team leadership",
+        "Agile planning",
+        "Requirements definition",
+        "Task assignment",
+        "Prioritization",
+        "Deadline management",
+        "Working under pressure",
+        "Cross-cultural collaboration",
+        "Technical writing",
+        "Team handoffs",
+        "Professional communication",
+        "Arabic · native",
+        "English · B2"
+      ]
+    }
+  },
+  "experience": {
+    "akhs": {
+      "role": "Volunteer Data Specialist",
+      "organization": "Aga Khan Health Services (AKHS)",
+      "dates": "May 2026 – Present",
+      "summary": "I work in English with a team from Pakistan to maintain KoboToolbox forms for the CASI Baseline Assessment. I standardize question labels and form structure so the team can collect data consistently."
+    },
+    "bytes4future": {
+      "role": "Full-Stack Development Intern",
+      "organization": "Bytes4Future · Aga Khan Foundation",
+      "dates": "Aug – Dec 2026",
+      "summary": "I completed ten training projects and led the team that won first place at the program hackathon with a tender management prototype."
+    },
+    "focalX": {
+      "role": "Flutter Developer Trainee",
+      "organization": "Focal X Agency",
+      "dates": "Jul 2023 – Jan 2024",
+      "summary": "I contributed authentication, course, and messaging screens, along with reusable widgets, to a Flutter training app built with the team."
+    }
   },
   "projects": {
     "nibrass-hub": {

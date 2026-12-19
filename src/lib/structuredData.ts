@@ -1,4 +1,4 @@
-import { getCopy, homePath, profiles, siteUrl, skillGroups, skills } from '@/lib/portfolio';
+import { getCopy, homePath, profiles, siteUrl } from '@/lib/portfolio';
 import type { Locale } from '@/lib/portfolio';
 
 // Schema.org nodes describing the site owner, built only from content shown on the site.
@@ -9,7 +9,7 @@ export function absoluteUrl(path: string) {
 }
 
 export function personNode(locale: Locale) {
-  const { profile } = getCopy(locale);
+  const { profile, skillBooks } = getCopy(locale);
   return {
     '@type': 'Person',
     '@id': personId,
@@ -21,7 +21,7 @@ export function personNode(locale: Locale) {
     email: profiles.email,
     address: { '@type': 'PostalAddress', addressLocality: 'Damascus', addressCountry: 'SY' },
     alumniOf: { '@type': 'CollegeOrUniversity', name: 'University of Kalamoon' },
-    knowsAbout: skillGroups.flatMap((group) => skills[group]),
+    knowsAbout: Object.values(skillBooks).flatMap(({ topics }) => topics),
     sameAs: [profiles.github, profiles.linkedin],
   };
 }
