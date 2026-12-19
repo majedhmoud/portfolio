@@ -66,17 +66,6 @@ export function ProjectCard({ locale, slug }: { locale: Locale; slug: ProjectSlu
           >
             {t('github')}
           </a>
-          {demo && (
-            <a
-              className="plain-link"
-              href={demo}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${t('demoOnYouTube')} · ${project.name}`}
-            >
-              {t('demoOnYouTube')}
-            </a>
-          )}
         </div>
       </div>
     </article>
