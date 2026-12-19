@@ -1069,6 +1069,7 @@ html[lang='en'] .project-card h3 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-content: start;
+  align-items: start;
   gap: 0.38rem;
   margin: 0;
   padding: 0.6rem 0 0;
@@ -1076,14 +1077,14 @@ html[lang='en'] .project-card h3 {
   font-size: clamp(0.79rem, 1.4vw, 0.93rem);
   font-weight: 600;
   line-height: 1.25;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 .skill-book-topics li {
-  display: flex;
-  align-items: center;
-  min-block-size: 2.1rem;
-  padding: 0.28rem clamp(0.3rem, 1.15cqi, 0.55rem);
+  min-inline-size: 0;
+  padding: 0.28rem clamp(0.45rem, 1.4cqi, 0.65rem);
   border: 1px solid var(--control-line);
-  border-radius: var(--radius-pill);
+  border-radius: min(var(--radius-pill), 1.475rem);
   background: var(--panel-raised);
   overflow-wrap: anywhere;
 }
