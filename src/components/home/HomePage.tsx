@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 import { HeroAvatar } from '@/components/home/HeroAvatar';
+import { LegacySkillShelf } from '@/components/home/LegacySkillShelf';
 import { SkillShelf } from '@/components/home/SkillShelf';
 import { StructuredData } from '@/components/home/StructuredData';
 import { DownloadIcon } from '@/components/layout/DownloadIcon';
@@ -99,6 +100,7 @@ export function HomePage({ locale }: { locale: Locale }) {
               <h2 id="skills-heading">{sections.skillsTitle}</h2>
             </div>
             <SkillShelf books={skillBooks} />
+            <LegacySkillShelf />
           </div>
         </section>
 
