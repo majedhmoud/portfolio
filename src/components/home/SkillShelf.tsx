@@ -12,7 +12,8 @@ export function SkillShelf({ books }: { books: ReturnType<typeof getCopy>['skill
     const book = viewport?.querySelector<HTMLElement>('[data-open]');
     if (!selected || !viewport || !book) return;
 
-    const observer = new ResizeObserver(() => {
+    function revealOpenBook() {
+      if (!book || !viewport) return;
       if (!book.hasAttribute('data-open') || window.matchMedia('(max-width: 660px)').matches)
         return;
       const bounds = book.getBoundingClientRect();
@@ -22,8 +23,11 @@ export function SkillShelf({ books }: { books: ReturnType<typeof getCopy>['skill
           ? bounds.left - visible.left - 8
           : Math.max(0, bounds.right - visible.right + 8);
       if (offset) viewport.scrollLeft += offset;
-    });
-    observer.observe(book);
+    }
+
+    const observer =
+      typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(revealOpenBook);
+    observer?.observe(book);
 
     function closeOutside(event: MouseEvent) {
       const spine = event.target instanceof Element && event.target.closest('.skill-book-spine');
@@ -33,7 +37,7 @@ export function SkillShelf({ books }: { books: ReturnType<typeof getCopy>['skill
 
     document.addEventListener('click', closeOutside, true);
     return () => {
-      observer.disconnect();
+      observer?.disconnect();
       document.removeEventListener('click', closeOutside, true);
     };
   }, [selected]);
@@ -49,7 +53,7 @@ export function SkillShelf({ books }: { books: ReturnType<typeof getCopy>['skill
         if (event.key === 'Escape') setSelected(null);
       }}
     >
-      <ul className="skill-shelf-books" role="list">
+      <ul className="skill-shelf-books" role="list" data-book-open={selected ? '' : undefined}>
         {Object.entries(books).map(([key, { title, topics }]) => {
           const open = selected === key;
           const panelId = `skill-book-${key}`;
