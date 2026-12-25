@@ -16,7 +16,7 @@ The portfolio supports applications for full-stack software roles. It succeeds w
 
 ## Positioning
 
-Majed is a full-stack developer based in Damascus, Syria. His work connects backend APIs and data models to web and mobile applications. His examples span procurement, campus services, and assessment workflows. The portfolio explains his contributions in the context of the work each team needed to get done.
+Majed is a full-stack developer based in Hama, Syria. His work connects backend APIs and data models to web and mobile applications. His examples span procurement, campus services, and assessment workflows. The portfolio explains his contributions in the context of the work each team needed to get done.
 
 ## Operating Context
 

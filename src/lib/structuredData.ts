@@ -19,7 +19,7 @@ export function personNode(locale: Locale) {
     url: absoluteUrl(homePath(locale)),
     image: absoluteUrl('/images/majed-hmoud-avatar.webp'),
     email: profiles.email,
-    address: { '@type': 'PostalAddress', addressLocality: 'Damascus', addressCountry: 'SY' },
+    address: { '@type': 'PostalAddress', addressLocality: 'Hama', addressCountry: 'SY' },
     alumniOf: { '@type': 'CollegeOrUniversity', name: 'University of Kalamoon' },
     knowsAbout: Object.values(skillBooks).flatMap(({ topics }) => topics),
     sameAs: [profiles.github, profiles.linkedin],
